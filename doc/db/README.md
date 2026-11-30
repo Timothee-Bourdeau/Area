@@ -33,10 +33,6 @@ Le script crée le même jeu de données dans chaque base :
 | JOIN | Récupération des workflows et de leurs nœuds |
 | CONCURRENCY | SELECT avec 10, 50 puis 100 utilisateurs simultanés |
 
-Pour MongoDB, le JOIN est réalisé avec `$lookup`. Une petite phase de chauffe précède les mesures. Chaque scénario est exécuté cinq fois et le résultat médian est conservé.
-
-Les écritures utilisent un niveau de durabilité comparable : validation de chaque lot côté SQL et attente du journal avec `journal=true` côté MongoDB.
-
 ## Lancer le benchmark
 
 ```bash
@@ -55,20 +51,6 @@ Pour supprimer les conteneurs et les données de test :
 ```bash
 docker compose down -v
 ```
-
-### En cas de ports déjà utilisés
-
-Les ports sont configurables sans modifier le fichier :
-
-```bash
-POSTGRES_PORT=15432 \
-MYSQL_PORT=13306 \
-MARIADB_PORT=13307 \
-MONGODB_PORT=17017 \
-docker compose up --build --abort-on-container-exit --exit-code-from benchmark benchmark
-```
-
-Les ports ne changent pas les connexions internes utilisées par le benchmark.
 
 ## Résultats obtenus
 
@@ -104,29 +86,3 @@ Les valeurs P50, P95, P99, le débit et les versions exactes sont disponibles da
 - Les quatre bases terminent les scénarios sans erreur.
 
 Pour AREA, PostgreSQL reste un choix cohérent : l'application contient beaucoup de relations entre utilisateurs, services, workflows, nœuds et exécutions. Il obtient aussi le meilleur résultat en lecture et sous concurrence dans ce test.
-
-## Limites
-
-Ce POC reste volontairement simple :
-
-- il s'agit d'un benchmark local, pas d'un test de production ;
-- le test de concurrence effectue uniquement des lectures SELECT ;
-- le CPU et la RAM ne sont pas enregistrés, mais les mêmes limites Docker sont appliquées ;
-- les réglages avancés des bases ne sont pas optimisés ;
-- MongoDB utilise plusieurs collections et `$lookup` pour rester comparable au modèle SQL ;
-- les résultats dépendent de la machine et peuvent varier entre deux exécutions.
-
-Le choix final ne doit donc pas dépendre uniquement du temps d'exécution. Il faut aussi considérer les relations, les transactions, la maintenance, les sauvegardes et les compétences de l'équipe.
-
-## Fichiers
-
-```text
-db/
-├── benchmark.py          # Génération des données et cinq scénarios
-├── docker-compose.yml    # PostgreSQL, MySQL, MariaDB, MongoDB et runner
-├── Dockerfile            # Image du runner Python
-├── requirements.txt      # Pilotes des bases
-├── results/
-│   └── results.json      # Résultats complets
-└── README.md
-```
