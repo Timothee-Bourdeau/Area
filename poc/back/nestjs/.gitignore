@@ -1,0 +1,9 @@
+/node_modules
+/dist
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+/benchmark/results/nestjs-*.json
+.env
+npm-debug.log*

@@ -9,7 +9,7 @@ Trois prototypes utilisent le même scénario :
 Chaque prototype affiche 100 workflows et propose une recherche, un compteur de résultats,
 l'activation/désactivation, le français/anglais et une erreur réseau simulée.
 
-La comparaison est documentée dans [`doc/client_mobile/benchmark-mobile.md`](../../doc/client_mobile/benchmark-mobile.md).
+La comparaison est documentée dans [`doc/benchmarks/client_mobile/BENCHMARK-MOBILE.md`](../../doc/benchmarks/client_mobile/BENCHMARK-MOBILE.md).
 Chaque POC possède un script `setup_and_run.sh`.
 
 Lancer la vérification statique commune :
