@@ -19,4 +19,4 @@ Pour supprimer les conteneurs et les données de test :
 docker compose down -v
 ```
 
-La comparaison est documentée dans [`doc/benchmarks/db/BENCHMARK-DB.md`](../../doc/benchmark/db/BENCHMARK-DB.md).
+La comparaison est documentée dans [`doc/benchmarks/db/BENCHMARK-DB.md`](../../doc/benchmarks/db/BENCHMARK-DB.md).
