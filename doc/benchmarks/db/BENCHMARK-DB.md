@@ -1,6 +1,6 @@
 # Benchmark simple des bases de données – AREA
 
-Ce POC compare **PostgreSQL, MySQL, MariaDB et MongoDB** avec les mêmes données et les mêmes scénarios.
+Ce Benchmark compare **PostgreSQL, MySQL, MariaDB et MongoDB** avec les mêmes données et les mêmes scénarios.
 
 ## Bases comparées
 
@@ -32,25 +32,6 @@ Le script crée le même jeu de données dans chaque base :
 | UPDATE | Activation ou désactivation des workflows d'un utilisateur |
 | JOIN | Récupération des workflows et de leurs nœuds |
 | CONCURRENCY | SELECT avec 10, 50 puis 100 utilisateurs simultanés |
-
-## Lancer le benchmark
-
-```bash
-cd poc/db
-docker compose up --build
-```
-
-Les résultats complets sont enregistrés dans :
-
-```text
-results/results.json
-```
-
-Pour supprimer les conteneurs et les données de test :
-
-```bash
-docker compose down -v
-```
 
 ## Résultats obtenus
 
