@@ -1,0 +1,7 @@
+{
+  "name": "area-poc-react-native",
+  "private": true,
+  "scripts": { "start": "react-native start", "android": "react-native run-android", "test": "jest" },
+  "dependencies": { "react": "18.3.1", "react-native": "0.76.5" },
+  "devDependencies": { "@babel/core": "^7.26.0", "@types/react": "^18.3.12", "typescript": "^5.7.2" }
+}

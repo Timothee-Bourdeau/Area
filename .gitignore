@@ -1,0 +1,24 @@
+# Generated dependencies and build output
+**/node_modules/
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/.tools/
+**/.idea/
+**/*.iml
+**/local.properties
+**/AreaMobileNative/
+**/poc_flutter/android/
+**/poc_flutter/linux/
+**/poc_kotlin_compose/app/
+**/poc_kotlin_compose/kotlin-js-store/
+**/.claude/
+**/AGENTS.md
+
+# Local benchmark output
+poc/client_mobile/benchmark/build-results.csv
+poc/client_mobile/benchmark/simulated-results.csv
+poc/client_mobile/benchmark/simulated-results.md
+
+# Local editor files
+poc/.vscode/
