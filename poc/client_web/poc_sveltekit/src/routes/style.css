@@ -1,0 +1,273 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #242820;
+  background: #f5f6f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 64px 24px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #879579;
+  outline-offset: 3px;
+}
+
+.app-shell {
+  width: min(100%, 620px);
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #73796e;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(32px, 7vw, 42px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+
+.subtitle {
+  margin-bottom: 0;
+  color: #73796e;
+  font-size: 15px;
+}
+
+.task-panel {
+  overflow: hidden;
+  border: 1px solid #e6e8e1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgb(34 40 30 / 5%);
+}
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+  border-bottom: 1px solid #eceee8;
+}
+
+.add-form input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid #e1e4dc;
+  border-radius: 7px;
+  color: inherit;
+  background: #fff;
+  font-size: 14px;
+}
+
+.add-form input::placeholder {
+  color: #979d92;
+}
+
+.add-form button {
+  flex: 0 0 auto;
+  min-width: 92px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: #485541;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-form button:hover:not(:disabled) {
+  background: #35412f;
+}
+
+.add-form button:disabled {
+  color: #9da397;
+  background: #eceee9;
+  cursor: not-allowed;
+}
+
+.list-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 23px 20px 14px;
+}
+
+.list-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.task-count {
+  color: #73796e;
+  font-size: 12px;
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+  padding: 0 20px 15px;
+}
+
+.filter {
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 6px;
+  color: #697064;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter:hover {
+  background: #f3f4f0;
+}
+
+.filter.active {
+  color: #35412f;
+  background: #edf0e9;
+  font-weight: 650;
+}
+
+.task-list {
+  margin: 0;
+  padding: 0 20px 8px;
+  list-style: none;
+}
+
+.task {
+  border-top: 1px solid #f0f1ed;
+}
+
+.task-label {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.task-label input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.checkbox-mark {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  place-items: center;
+  border: 1px solid #cbd0c5;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.task-label input:focus-visible + .checkbox-mark {
+  outline: 3px solid #879579;
+  outline-offset: 3px;
+}
+
+.task-label input:checked + .checkbox-mark {
+  border-color: #68765f;
+  background: #68765f;
+}
+
+.task-label input:checked + .checkbox-mark::after {
+  width: 8px;
+  height: 5px;
+  border-bottom: 2px solid #fff;
+  border-left: 2px solid #fff;
+  content: "";
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.task-title {
+  color: #34392f;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.completed .task-title {
+  color: #93988e;
+  text-decoration: line-through;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 2px;
+  color: #81877c;
+  font-size: 11px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 38px 16px;
+  }
+
+  .add-form {
+    padding: 14px;
+  }
+
+  .list-heading {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .filters {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .task-list {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+}
