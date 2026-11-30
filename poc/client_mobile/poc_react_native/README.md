@@ -1,10 +1,10 @@
 # React Native Web + TypeScript
 
-This AREA prototype displays 100 workflows, search, a result counter, enable/disable,
-French/English, and a simulated network error.
+Ce prototype AREA affiche 100 workflows, une recherche, un compteur de résultats,
+l'activation/désactivation, le français/anglais et une erreur réseau simulée.
 
-Run `./setup_and_run.sh`. The script creates an Expo Web project when needed, copies
-`App.tsx`, installs dependencies, and starts the browser application.
+Lancer `./setup_and_run.sh`. Le script crée si nécessaire un projet Expo Web, copie
+`App.tsx`, installe les dépendances et démarre l'application dans le navigateur.
 
-Manual test: search for `Workflow 50`, check that the counter shows 1, toggle its state,
-click `FR / EN`, then click `Network` to display the error.
+Test manuel : rechercher `Workflow 50`, vérifier que le compteur affiche 1, changer son
+état, cliquer sur `FR / EN`, puis sur `Network` pour afficher l'erreur.

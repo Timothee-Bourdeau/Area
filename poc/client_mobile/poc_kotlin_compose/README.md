@@ -1,11 +1,11 @@
 # Kotlin/JS
 
-This AREA prototype runs in the browser and offers the same scenario as React Native Web
-and Flutter Web: 100 workflows, search, enable/disable, French/English, and a simulated
-error.
+Ce prototype AREA s'exécute dans le navigateur et propose le même scénario que React Native
+Web et Flutter Web : 100 workflows, recherche, activation/désactivation, français/anglais
+et erreur simulée.
 
-Run `./setup_and_run.sh`. If Java 17 or Gradle is missing on Ubuntu, the script installs
-them with `sudo apt-get`, then starts the Kotlin web server.
+Lancer `./setup_and_run.sh`. Si Java 17 ou Gradle manque sur Ubuntu, le script les installe
+avec `sudo apt-get`, puis démarre le serveur web Kotlin.
 
-Manual test: search for `Workflow 50`, check that the counter shows 1, toggle its state,
-click `FR / EN`, then click `Network` to display the error.
+Test manuel : rechercher `Workflow 50`, vérifier que le compteur affiche 1, changer son
+état, cliquer sur `FR / EN`, puis sur `Network` pour afficher l'erreur.

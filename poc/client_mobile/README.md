@@ -1,21 +1,21 @@
-# AREA mobile client POC
+# POC client mobile AREA
 
-Three prototypes use the same scenario:
+Trois prototypes utilisent le même scénario :
 
-- `poc_react_native` — React Native Web + TypeScript;
-- `poc_flutter` — Flutter Web + Dart;
+- `poc_react_native` — React Native Web + TypeScript ;
+- `poc_flutter` — Flutter Web + Dart ;
 - `poc_kotlin_compose` — Kotlin/JS.
 
-Each prototype displays 100 workflows and supports search, a result counter, enable/disable,
-French/English, and a simulated network error.
+Chaque prototype affiche 100 workflows et propose une recherche, un compteur de résultats,
+l'activation/désactivation, le français/anglais et une erreur réseau simulée.
 
-The comparison is documented in [`docs/benchmark-mobile.md`](../../docs/benchmark-mobile.md).
-Each POC has a `setup_and_run.sh` script.
+La comparaison est documentée dans [`doc/client_mobile/benchmark-mobile.md`](../../doc/client_mobile/benchmark-mobile.md).
+Chaque POC possède un script `setup_and_run.sh`.
 
-Run the common static check:
+Lancer la vérification statique commune :
 
 ```bash
 python3 verify_basic.py
 ```
 
-All three prototypes target the local browser; no Android emulator is required.
+Les trois prototypes ciblent le navigateur local ; aucun émulateur Android n'est nécessaire.
