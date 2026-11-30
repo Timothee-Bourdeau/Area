@@ -1,6 +1,6 @@
 # PoC workflow : Go
 
-Workflow, endpoints, règles de validation et cas de test : voir `poc/back/README.md`. Comparaison avec les autres stacks : `doc/benchmarks/back/BENCHMARK-BACK.md`.
+Workflow, endpoints, règles de validation et cas de test : voir `poc/back/CONTRACT.md`. Comparaison avec les autres stacks : `doc/benchmarks/back/BENCHMARK-BACK.md`.
 
 ## Lancer
 

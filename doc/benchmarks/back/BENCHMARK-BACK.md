@@ -26,7 +26,7 @@
 
 ## Comparaison
 
-Les quatre PoC font la même chose (une commande reçue en HTTP, validée puis enregistrée en base), avec les mêmes tests et le même script de charge k6. Ils tournent en natif, sur la même machine. Le contrat est décrit dans `poc/back/README.md`, et chaque PoC a son propre README dans `poc/back/<stack>/`.
+Les quatre PoC font la même chose (une commande reçue en HTTP, validée puis enregistrée en base), avec les mêmes tests et le même script de charge k6. Ils tournent en natif, sur la même machine. Le contrat est décrit dans `poc/back/CONTRACT.md`, et chaque PoC a son propre README dans `poc/back/<stack>/`.
 
 La charge monte par paliers de 10, 50 puis 100 utilisateurs simultanés. Valeurs « tour 1 / tour 2 » (l'ordre de passage est inversé au tour 2).
 
