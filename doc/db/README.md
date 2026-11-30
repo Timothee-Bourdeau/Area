@@ -37,7 +37,7 @@ Le script crée le même jeu de données dans chaque base :
 
 ```bash
 cd poc/db
-docker compose up --build --abort-on-container-exit --exit-code-from benchmark benchmark
+docker compose up --build
 ```
 
 Les résultats complets sont enregistrés dans :
