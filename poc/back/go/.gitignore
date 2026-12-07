@@ -1,8 +1,0 @@
-/benchmark/results/go-*.json
-/bin/
-/server
-/poc.sqlite
-/poc.sqlite-*
-*.test
-*.out
-/.data/

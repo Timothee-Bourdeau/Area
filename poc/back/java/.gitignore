@@ -1,8 +1,0 @@
-target/
-/benchmark/results/java-*.json
-*.sqlite
-*.sqlite-wal
-*.sqlite-shm
-.idea/
-.vscode/
-.data/
