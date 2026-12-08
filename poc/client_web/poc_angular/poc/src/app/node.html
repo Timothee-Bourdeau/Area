@@ -1,0 +1,11 @@
+<button
+  [style.transform]="'translate(' + position().x + 'px, ' + position().y + 'px)'"
+  style="touch-action: none; user-select: none"
+  (pointerdown)="startDrag($event)"
+  (pointermove)="moveDrag($event)"
+  (pointerup)="stopDrag()"
+  (pointercancel)="stopDrag()"
+  (click)="handleClick($event)"
+>
+  {{ label() }}
+</button>
