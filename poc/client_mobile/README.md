@@ -9,7 +9,7 @@ Trois prototypes utilisent le même scénario :
 Chaque prototype affiche un bouton `Cliquer` et un compteur qui augmente après chaque clic.
 Le scénario est volontairement minimal afin de comparer le comportement de base des stacks.
 
-La comparaison initiale est documentée dans [`doc/benchmarks/client_mobile/BENCHMARK-MOBILE.md`](../../doc/benchmarks/client_mobile/BENCHMARK-MOBILE.md).
+La comparaison React Native/Flutter est documentée dans [`doc/benchmarks/client_mobile/BENCHMARK-CROSS-PLATFORM.md`](../../doc/benchmarks/client_mobile/BENCHMARK-CROSS-PLATFORM.md).
 Le benchmark de décision Android est dans [`doc/benchmarks/client_mobile/BENCHMARK-MOBILE-ANDROID.md`](../../doc/benchmarks/client_mobile/BENCHMARK-MOBILE-ANDROID.md).
 Chaque POC possède un script `setup_and_run.sh`.
 
