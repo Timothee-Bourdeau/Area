@@ -23,42 +23,39 @@ Flutter et Kotlin. Le benchmark détaillé est disponible dans
 
 ## Décision
 
-Nous retenons **Kotlin + Jetpack Compose + Android Studio** pour le client
-mobile Android.
+Nous retenons **React Native + TypeScript + Expo** pour le client mobile.
 
 ### Raisons
 
-- correspond directement à la cible Android obligatoire du sujet ;
-- offre une interface native et un accès direct aux API Android ;
-- fournit un outillage officiel pour les previews, le débogage et les tests ;
-- permet de mesurer le démarrage et le rendu avec les outils Android ;
-- Kotlin est typé, lisible et adapté aux appels réseau asynchrones ;
-- la solution évite d’ajouter une couche cross-platform alors qu’iOS est
-  optionnel.
+- partage le langage et les compétences avec le client web React ;
+- permet de cibler Android et iOS avec une base de code commune ;
+- permet de tester rapidement le POC dans un navigateur et sur un téléphone ;
+- fournit un écosystème mature pour la navigation, le réseau, le stockage et
+  l’accessibilité ;
+- TypeScript sécurise les modèles et les appels vers l’API Django ;
+- Expo simplifie le démarrage, les builds et les tests internes.
 
 ## Architecture associée
 
-- **UI** : Jetpack Compose et Material 3 ;
-- **navigation** : Jetpack Navigation ;
-- **état** : ViewModel et `StateFlow` ;
-- **réseau** : Retrofit ou Ktor Client avec le contrat OpenAPI Django ;
-- **sérialisation** : Kotlin Serialization ;
-- **cache local** : Room ;
-- **injection** : Hilt ;
-- **tests** : JUnit, tests Compose et Macrobenchmark ;
-- **CI** : Gradle Wrapper et GitHub Actions.
+- **UI** : composants React Native ;
+- **navigation** : Expo Router ;
+- **état serveur** : TanStack Query ;
+- **état local** : Zustand ;
+- **réseau** : client TypeScript généré depuis OpenAPI Django ;
+- **stockage sécurisé** : `expo-secure-store` ;
+- **tests** : Jest et React Native Testing Library ;
+- **builds** : EAS Build et GitHub Actions.
 
 ## Conséquences
 
-- Positives : application Android native, bonnes performances, outillage
-  officiel, accès simple aux fonctions Android et mesures reproductibles.
-- Négatives : l’application n’est pas directement disponible sur iOS ; un
-  téléphone ou un émulateur Android est nécessaire pour valider l’artefact ;
-  l’équipe doit apprendre Kotlin et Compose.
+- Positives : compétences partagées avec le front web, Android et iOS
+  accessibles, développement rapide et écosystème commun.
+- Négatives : certaines fonctions natives nécessitent une configuration Expo
+  ou un module spécifique ; les performances doivent être vérifiées sur un
+  téléphone Android réel.
 
 ## Validation restante
 
-- créer la version Android Compose du bouton cliquable ;
 - connecter un écran de suivi à l’API Django ;
 - tester sur un téléphone Android réel ;
 - mesurer le démarrage, la mémoire et le rendu ;
