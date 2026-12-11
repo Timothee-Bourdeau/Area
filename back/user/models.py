@@ -16,6 +16,7 @@ class UserManager(BaseUserManager):
         extra.setdefault("is_superuser", True)
         return self.create_user(email, password, **extra)
 
+
 class User(AbstractUser):
     first_name = None
     last_name = None

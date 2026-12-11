@@ -9,6 +9,7 @@ from rest_framework.response import Response
 # Create your views here.
 User = get_user_model()
 
+
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, validators=[validate_password])
 
@@ -19,6 +20,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     def create(self, data):
         return User.objects.create_user(**data)
 
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def register(request):
@@ -26,6 +28,7 @@ def register(request):
     serializer.is_valid(raise_exception=True)
     serializer.save()
     return Response(serializer.data, status=201)
+
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
@@ -35,6 +38,7 @@ def login(request):
         return Response({"error: Invalid credentials."}, status=401)
     token, _ = Token.objects.get_or_create(user=user)
     return Response({"token": token.key})
+
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
