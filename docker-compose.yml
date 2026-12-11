@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   django:
     build:
@@ -7,12 +5,86 @@ services:
     container_name: django
     expose:
       - 8000
+    environment:
+      DATABASE_ENGINE: django.db.backends.postgresql
+      DATABASE_NAME: ${POSTGRES_DB:-area}
+      DATABASE_USER: ${POSTGRES_USER:-area}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-area_dev_password}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      CELERY_BROKER_URL: ${CELERY_BROKER_URL:-redis://redis:6379/0}
+      CELERY_RESULT_BACKEND: ${CELERY_RESULT_BACKEND:-redis://redis:6379/1}
+      REDIS_CACHE_URL: ${REDIS_CACHE_URL:-redis://redis:6379/2}
+    volumes:
+      - static_data:/app/staticfiles
+    command: sh -c "python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  celery-worker:
+    build:
+      context: ./back
+    container_name: celery-worker
+    user: nobody
+    command: celery -A config worker --loglevel=info
+    environment:
+      DATABASE_ENGINE: django.db.backends.postgresql
+      DATABASE_NAME: ${POSTGRES_DB:-area}
+      DATABASE_USER: ${POSTGRES_USER:-area}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-area_dev_password}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      CELERY_BROKER_URL: ${CELERY_BROKER_URL:-redis://redis:6379/0}
+      CELERY_RESULT_BACKEND: ${CELERY_RESULT_BACKEND:-redis://redis:6379/1}
+      REDIS_CACHE_URL: ${REDIS_CACHE_URL:-redis://redis:6379/2}
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-area}
+      POSTGRES_USER: ${POSTGRES_USER:-area}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-area_dev_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
   nginx:
     image: nginx:latest
     container_name: nginx-server
     ports:
-      - "80:80"
+      - "${NGINX_PORT:-8081}:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - static_data:/staticfiles:ro
     depends_on:
       - django
+
+volumes:
+  postgres_data:
+  redis_data:
+  static_data:
