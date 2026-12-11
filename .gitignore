@@ -15,6 +15,8 @@
 **/.claude/
 **/AGENTS.md
 
+.env
+
 # Local benchmark output
 poc/client_mobile/benchmark/build-results.csv
 poc/client_mobile/benchmark/simulated-results.csv
