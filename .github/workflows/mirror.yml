@@ -6,12 +6,13 @@ on:
 
 jobs:
   ci:
+    if: github.repository != 'EpitechPGE3-2026/G-YEP-500-PAR-5-1-area-26'
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
 
   sync:
-    if: vars.DEST_REPO_URL != ''
+    if: github.repository != 'EpitechPGE3-2026/G-YEP-500-PAR-5-1-area-26' && vars.DEST_REPO_URL != ''
     needs: ci
     runs-on: ubuntu-latest
     steps:

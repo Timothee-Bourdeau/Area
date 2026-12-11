@@ -9,6 +9,7 @@ on:
 
 jobs:
   back:
+    if: github.repository != 'EpitechPGE3-2026/G-YEP-500-PAR-5-1-area-26'
     runs-on: ubuntu-latest
     defaults:
       run:
