@@ -34,9 +34,7 @@ def register(request):
 @permission_classes([AllowAny])
 def login(request):
     user = authenticate(
-        request,
-        email=request.data.get("email"),
-        password=request.data.get("password")
+        request, email=request.data.get("email"), password=request.data.get("password")
         )
     if user is None:
         return Response({"detail": "Invalid credentials."}, status=401)
