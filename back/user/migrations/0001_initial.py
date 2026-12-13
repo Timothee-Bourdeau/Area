@@ -3,16 +3,17 @@
 import django.contrib.auth.validators
 import django.utils.timezone
 from django.db import migrations, models
+from typing import ClassVar
 
 
 class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
+    dependencies: ClassVar[list] = [
     ]
 
-    operations = [
+    operations: ClassVar[list] = [
         migrations.CreateModel(
             name='User',
             fields=[
