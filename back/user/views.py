@@ -15,7 +15,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ("email", "passwords", "username")
+        fields = ("email", "password", "username")
 
     def create(self, data):
         return User.objects.create_user(**data)
@@ -33,9 +33,11 @@ def register(request):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def login(request):
-    user = authenticate(request, email=request.data.get("email"))
+    user = authenticate(
+        request, email=request.data.get("email"), password=request.data.get("password")
+    )
     if user is None:
-        return Response({"error: Invalid credentials."}, status=401)
+        return Response({"detail": "Invalid credentials."}, status=401)
     token, _ = Token.objects.get_or_create(user=user)
     return Response({"token": token.key})
 
