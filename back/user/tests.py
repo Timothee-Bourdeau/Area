@@ -8,10 +8,11 @@ class AuthenticationApiTests(TestCase):
         client = APIClient()
         email = "new-user@example.com"
         password = "StrongMvpPass!12"
+        username = "new-user"
 
         registration = client.post(
             "/auth/register/",
-            {"email": email, "password": password},
+            {"email": email, "password": password, "username": username},
             format="json",
         )
         login = client.post(

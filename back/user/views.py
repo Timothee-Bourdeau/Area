@@ -15,7 +15,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ("email", "passwords", "username")
+        fields = ("email", "password", "username")
 
     def create(self, data):
         return User.objects.create_user(**data)
