@@ -33,7 +33,11 @@ def register(request):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def login(request):
-    user = authenticate(request, email=request.data.get("email"), password=request.data.get("password"))
+    user = authenticate(
+        request,
+        email=request.data.get("email"),
+        password=request.data.get("password")
+        )
     if user is None:
         return Response({"detail": "Invalid credentials."}, status=401)
     token, _ = Token.objects.get_or_create(user=user)
