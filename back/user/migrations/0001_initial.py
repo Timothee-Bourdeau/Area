@@ -11,10 +11,9 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies: ClassVar[list] = [
-    ]
+    dependencies: ClassVar[tuple] = ()
 
-    operations: ClassVar[list] = [
+    operations: ClassVar[tuple] = (
         migrations.CreateModel(
             name='User',
             fields=[
@@ -34,4 +33,4 @@ class Migration(migrations.Migration):
                 'abstract': False,
             },
         ),
-    ]
+    )
