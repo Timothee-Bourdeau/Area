@@ -15,6 +15,29 @@ jobs:
       run:
         working-directory: back
 
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: area
+          POSTGRES_USER: area
+          POSTGRES_PASSWORD: area_dev_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U area -d area"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_ENGINE: django.db.backends.postgresql
+      DATABASE_NAME: area
+      DATABASE_USER: area
+      DATABASE_PASSWORD: area_dev_password
+      DATABASE_HOST: 127.0.0.1
+      DATABASE_PORT: 5432
+
     steps:
       - uses: actions/checkout@v4
 
