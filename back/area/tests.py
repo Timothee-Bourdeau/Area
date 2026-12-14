@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.test import TestCase, override_settings
@@ -115,3 +117,45 @@ class ManualWorkflowTests(TestCase):
             f"Area {self.area.name} does not have any trigger",
         )
         self.assertEqual(len(mail.outbox), 0)
+
+
+class DiscordReactionTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            email="discord@example.com",
+            username="discord-user",
+            password="test-password",
+        )
+        self.area = Area.objects.create(
+            name="Discord", description="Discord test", user=self.user
+        )
+        trigger = AreaNode.objects.create(
+            area=self.area,
+            type=AreaNode.Type.TRIGGER,
+            position=0,
+            config={"key": "manual"},
+        )
+        AreaNode.objects.create(
+            area=self.area,
+            parent=trigger,
+            type=AreaNode.Type.REACTION,
+            position=1,
+            config={
+                "key": "discord.webhook",
+                "webhook_url": "https://discord.com/api/webhooks/123/token",
+                "message": "Hello Discord",
+            },
+        )
+        self.client = APIClient()
+        self.client.force_authenticate(self.user)
+
+    @patch("area.reactions.urlopen")
+    def test_run_sends_discord_reaction(self, urlopen):
+        response = self.client.post(f"/areas/{self.area.id}/run/", {}, format="json")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["executed"], ["discord"])
+        urlopen.assert_called_once()
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.method, "POST")
+        self.assertIn(b"Hello Discord", request.data)
