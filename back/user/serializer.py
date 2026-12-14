@@ -14,3 +14,16 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     def create(self, data):
         return User.objects.create_user(**data)
+
+
+class LoginSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)
+
+
+class TokenSerializer(serializers.Serializer):
+    token = serializers.CharField(read_only=True)
+
+
+class MeSerializer(serializers.Serializer):
+    email = serializers.EmailField(read_only=True)
