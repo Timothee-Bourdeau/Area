@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "npm run build:neon && npm run build:web",
+    "build:neon": "neon config plan",
+    "build:web": "npm --prefix front/AREA-WEB ci && npm --prefix front/AREA-WEB run build"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.20",
+    "@neon/env": "^2.1.23"
+  }
+}

@@ -24,3 +24,6 @@ poc/client_mobile/benchmark/simulated-results.md
 
 # Local editor files
 poc/.vscode/
+.neon
+node_modules/
+.env.local
