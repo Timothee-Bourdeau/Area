@@ -1,0 +1,24 @@
+.app-button {
+  padding: 9px 12px;
+  border: 1px solid var(--midnight-violet);
+  border-radius: 7px;
+  background: var(--lilac-haze);
+  color: var(--midnight-violet);
+  cursor: pointer;
+}
+
+.app-button--primary {
+  border-color: var(--neon-yellow);
+  background: var(--neon-yellow);
+  font-weight: 700;
+}
+
+.app-button--danger {
+  background: var(--midnight-violet);
+  color: var(--neon-yellow);
+}
+
+.app-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
