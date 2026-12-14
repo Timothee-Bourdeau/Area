@@ -8,3 +8,4 @@ celery==5.7.0
 redis==8.2.0
 packaging
 psycopg[binary]==3.3.10
+django-cors-headers==4.6.0
