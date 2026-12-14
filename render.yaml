@@ -10,18 +10,6 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
-      - key: DATABASE_ENGINE
-        value: django.db.backends.postgresql
-      - key: DATABASE_NAME
-        sync: false
-      - key: DATABASE_USER
-        sync: false
-      - key: DATABASE_PASSWORD
-        sync: false
-      - key: DATABASE_HOST
-        sync: false
-      - key: DATABASE_PORT
-        value: "5432"
       - key: DATABASE_URL
         sync: false
       - key: DATABASE_URL_UNPOOLED
@@ -59,18 +47,6 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
-      - key: DATABASE_ENGINE
-        value: django.db.backends.postgresql
-      - key: DATABASE_NAME
-        sync: false
-      - key: DATABASE_USER
-        sync: false
-      - key: DATABASE_PASSWORD
-        sync: false
-      - key: DATABASE_HOST
-        sync: false
-      - key: DATABASE_PORT
-        value: "5432"
       - key: DATABASE_URL
         sync: false
       - key: DATABASE_URL_UNPOOLED
