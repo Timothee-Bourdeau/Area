@@ -1,0 +1,77 @@
+services:
+  - type: web
+    name: area-api
+    runtime: python
+    region: frankfurt
+    plan: free
+    rootDir: back
+    buildCommand: pip install -r requirements.txt
+    startCommand: python render_start.py web
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CELERY_BROKER_URL
+        fromService:
+          name: area-redis
+          type: keyvalue
+          property: connectionString
+      - key: CELERY_RESULT_BACKEND
+        fromService:
+          name: area-redis
+          type: keyvalue
+          property: connectionString
+      - key: REDIS_CACHE_URL
+        fromService:
+          name: area-redis
+          type: keyvalue
+          property: connectionString
+
+  - type: worker
+    name: area-worker
+    runtime: python
+    region: frankfurt
+    plan: free
+    rootDir: back
+    buildCommand: pip install -r requirements.txt
+    startCommand: python render_start.py worker
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: CELERY_BROKER_URL
+        fromService:
+          name: area-redis
+          type: keyvalue
+          property: connectionString
+      - key: CELERY_RESULT_BACKEND
+        fromService:
+          name: area-redis
+          type: keyvalue
+          property: connectionString
+      - key: REDIS_CACHE_URL
+        fromService:
+          name: area-redis
+          type: keyvalue
+          property: connectionString
+
+  - type: keyvalue
+    name: area-redis
+    region: frankfurt
+    plan: free
+    ipAllowList: []
+    persistenceMode: off
