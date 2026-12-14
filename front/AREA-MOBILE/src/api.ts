@@ -1,5 +1,24 @@
 export type AuthResponse = { token: string };
 
+export type ApiNode = {
+  id: number;
+  type: "trigger" | "reaction" | "condition";
+  position: number;
+  config: Record<string, unknown>;
+  parent: number | null;
+  parent_outcome: "true" | "false" | null;
+};
+
+export type ApiArea = {
+  id: number;
+  name: string;
+  description: string;
+  enabled: boolean;
+  nodes: ApiNode[];
+  created_at: string;
+  updated_at: string;
+};
+
 async function request<T>(
   baseUrl: string,
   path: string,
@@ -54,6 +73,23 @@ export const api = {
   me(baseUrl: string, token: string) {
     return request<{ email: string }>(baseUrl, "/auth/me/", {
       headers: { Authorization: `Token ${token}` },
+    });
+  },
+  areas(baseUrl: string, token: string) {
+    return request<ApiArea[]>(baseUrl, "/areas/", {
+      headers: { Authorization: `Token ${token}` },
+    });
+  },
+  updateArea(
+    baseUrl: string,
+    token: string,
+    areaId: number,
+    data: Partial<Pick<ApiArea, "name" | "description" | "enabled">>,
+  ) {
+    return request<ApiArea>(baseUrl, `/areas/${areaId}/`, {
+      method: "PATCH",
+      headers: { Authorization: `Token ${token}` },
+      body: JSON.stringify(data),
     });
   },
 };

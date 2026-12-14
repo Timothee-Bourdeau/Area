@@ -1,130 +1,70 @@
-import { useEffect, useState } from "react";
-import { SafeAreaView, StyleSheet, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import { SafeAreaView, StyleSheet } from "react-native";
 import { StatusBar } from "expo-status-bar";
-
-import { LoginScreen } from "./src/screens/LoginScreen";
-import { RegisterScreen } from "./src/screens/RegisterScreen";
-import { SettingsScreen } from "./src/screens/SettingsScreen";
-import { WorkflowDetailScreen } from "./src/screens/WorkflowDetailScreen";
-import { WorkflowListScreen } from "./src/screens/WorkflowListScreen";
-import type { Workflow } from "./src/types";
+import { AuthFlow } from "./src/components/AuthFlow";
+import { AppNavigator } from "./src/navigation/AppNavigator";
 import type { Language } from "./src/i18n";
-import { storage } from "./src/storage";
 import { api } from "./src/api";
 import { colors } from "./src/theme";
 import { DEFAULT_SERVER_URL } from "./src/config";
-
-type Screen = "workflows" | "detail" | "settings";
-type AuthScreen = "login" | "register";
+import { storage } from "./src/storage";
 
 export default function App() {
   const [authenticated, setAuthenticated] = useState(false);
-  const [authScreen, setAuthScreen] = useState<AuthScreen>("login");
   const [language, setLanguage] = useState<Language>("fr");
   const serverUrl = DEFAULT_SERVER_URL;
-  const [screen, setScreen] = useState<Screen>("workflows");
-  const [selectedWorkflow, setSelectedWorkflow] = useState<Workflow | null>(
-    null,
-  );
-  const [workflows, setWorkflows] = useState<Workflow[]>([]);
 
   useEffect(() => {
-    storage.getSession().then((session) => {
+    void storage.getSession().then((session) => {
       if (session) setAuthenticated(true);
     });
-    storage.getLanguage().then((value) => {
+    void storage.getLanguage().then((value) => {
       if (value === "fr" || value === "en") setLanguage(value);
     });
   }, []);
 
-  if (!authenticated) {
-    return (
-      <SafeAreaView style={styles.safeArea}>
-        <StatusBar style="dark" />
-        {authScreen === "login" && (
-          <LoginScreen
-            language={language}
-            onLogin={async (email, password) => {
-              const result = await api.login(serverUrl, email, password);
-              await storage.setAuth(email, result.token);
-              setAuthenticated(true);
-            }}
-            onRegister={() => setAuthScreen("register")}
-            onLanguageChange={() => {
-              const next = language === "fr" ? "en" : "fr";
-              setLanguage(next);
-              storage.setLanguage(next);
-            }}
-          />
-        )}
-        {authScreen === "register" && (
-          <RegisterScreen
-            language={language}
-            onBack={() => setAuthScreen("login")}
-            onRegistered={async (email, password) => {
-              await api.register(serverUrl, email, password);
-              setAuthScreen("login");
-            }}
-          />
-        )}
-      </SafeAreaView>
-    );
-  }
-
-  const updateWorkflow = (workflow: Workflow) => {
-    setWorkflows((current) =>
-      current.map((item) => (item.id === workflow.id ? workflow : item)),
-    );
-    setSelectedWorkflow(workflow);
+  const handleLogin = async (email: string, password: string) => {
+    const result = await api.login(serverUrl, email, password);
+    await storage.setAuth(email, result.token);
+    setAuthenticated(true);
   };
 
-  const openWorkflow = (workflow: Workflow) => {
-    setSelectedWorkflow(workflow);
-    setScreen("detail");
+  const handleRegister = (email: string, password: string) =>
+    api.register(serverUrl, email, password).then(() => undefined);
+
+  const handleLanguageChange = (next: Language) => {
+    setLanguage(next);
+    void storage.setLanguage(next);
   };
+
+  const handleLogout = useCallback(() => {
+    void storage.clearSession();
+    setAuthenticated(false);
+  }, []);
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar style="dark" />
-      <View style={styles.content}>
-        {screen === "workflows" && (
-          <WorkflowListScreen
-            workflows={workflows}
-            onOpenWorkflow={openWorkflow}
-            onToggleWorkflow={(workflow, enabled) =>
-              updateWorkflow({ ...workflow, enabled })
-            }
-            onOpenSettings={() => setScreen("settings")}
-          />
-        )}
-        {screen === "detail" && selectedWorkflow && (
-          <WorkflowDetailScreen
-            workflow={selectedWorkflow}
-            onBack={() => setScreen("workflows")}
-            onWorkflowChange={updateWorkflow}
-          />
-        )}
-        {screen === "settings" && (
-          <SettingsScreen
-            language={language}
-            onLanguageChange={(next) => {
-              setLanguage(next);
-              storage.setLanguage(next);
-            }}
-            onBack={() => setScreen("workflows")}
-            onLogout={() => {
-              storage.clearSession();
-              setAuthenticated(false);
-              setAuthScreen("login");
-            }}
-          />
-        )}
-      </View>
+      {authenticated ? (
+        <AppNavigator
+          language={language}
+          serverUrl={serverUrl}
+          onLanguageChange={handleLanguageChange}
+          onLogout={handleLogout}
+          onSessionExpired={handleLogout}
+        />
+      ) : (
+        <AuthFlow
+          language={language}
+          onLogin={handleLogin}
+          onRegister={handleRegister}
+          onLanguageChange={handleLanguageChange}
+        />
+      )}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.midnight },
-  content: { flex: 1 },
 });

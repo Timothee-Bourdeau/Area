@@ -6,22 +6,42 @@ import {
   Text,
   View,
 } from "react-native";
+import { useState } from "react";
 import type { Workflow } from "../types";
 import { colors } from "../theme";
 
 type Props = {
   workflows: Workflow[];
+  loading: boolean;
+  error: string;
   onOpenWorkflow: (workflow: Workflow) => void;
-  onToggleWorkflow: (workflow: Workflow, enabled: boolean) => void;
+  onToggleWorkflow: (workflow: Workflow, enabled: boolean) => Promise<void>;
   onOpenSettings: () => void;
 };
 
 export function WorkflowListScreen({
   workflows,
+  loading,
+  error,
   onOpenWorkflow,
   onToggleWorkflow,
   onOpenSettings,
 }: Props) {
+  const [toggleError, setToggleError] = useState("");
+
+  async function handleToggle(workflow: Workflow, enabled: boolean) {
+    setToggleError("");
+    try {
+      await onToggleWorkflow(workflow, enabled);
+    } catch (reason) {
+      setToggleError(
+        reason instanceof Error
+          ? reason.message
+          : "Impossible de modifier l’AREA.",
+      );
+    }
+  }
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.header}>
@@ -48,7 +68,11 @@ export function WorkflowListScreen({
           {workflows.filter((workflow) => workflow.enabled).length}
         </Text>
       </View>
-      {workflows.length === 0 ? (
+      {error || toggleError ? (
+        <Text style={styles.error}>{error || toggleError}</Text>
+      ) : loading ? (
+        <Text style={styles.empty}>Chargement des AREA…</Text>
+      ) : workflows.length === 0 ? (
         <Text style={styles.empty}>Aucun workflow pour le moment.</Text>
       ) : (
         workflows.map((workflow) => (
@@ -69,7 +93,9 @@ export function WorkflowListScreen({
               </View>
               <Switch
                 value={workflow.enabled}
-                onValueChange={(enabled) => onToggleWorkflow(workflow, enabled)}
+                onValueChange={(enabled) =>
+                  void handleToggle(workflow, enabled)
+                }
               />
             </View>
             <Text style={styles.description}>{workflow.description}</Text>
@@ -131,6 +157,11 @@ const styles = StyleSheet.create({
     fontSize: 30,
     fontWeight: "800",
     marginTop: 4,
+  },
+  error: {
+    color: colors.danger,
+    paddingVertical: 28,
+    textAlign: "center",
   },
   empty: { color: colors.lilac, paddingVertical: 28, textAlign: "center" },
   card: {

@@ -6,20 +6,36 @@ import {
   Text,
   View,
 } from "react-native";
+import { useState } from "react";
 import type { Workflow } from "../types";
 import { colors } from "../theme";
 
 type Props = {
   workflow: Workflow;
   onBack: () => void;
-  onWorkflowChange: (workflow: Workflow) => void;
+  onToggleWorkflow: (workflow: Workflow, enabled: boolean) => Promise<void>;
 };
 
 export function WorkflowDetailScreen({
   workflow,
   onBack,
-  onWorkflowChange,
+  onToggleWorkflow,
 }: Props) {
+  const [toggleError, setToggleError] = useState<string | null>(null);
+
+  const handleToggle = async (enabled: boolean) => {
+    setToggleError(null);
+    try {
+      await onToggleWorkflow(workflow, enabled);
+    } catch (error) {
+      setToggleError(
+        error instanceof Error
+          ? error.message
+          : "Impossible de modifier ce workflow.",
+      );
+    }
+  };
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Pressable onPress={onBack}>
@@ -36,11 +52,10 @@ export function WorkflowDetailScreen({
         </View>
         <Switch
           value={workflow.enabled}
-          onValueChange={(enabled) =>
-            onWorkflowChange({ ...workflow, enabled })
-          }
+          onValueChange={(enabled) => void handleToggle(enabled)}
         />
       </View>
+      {toggleError ? <Text style={styles.error}>{toggleError}</Text> : null}
       <Text style={styles.description}>{workflow.description}</Text>
       <Text style={styles.sectionTitle}>Historique des exécutions</Text>
       {workflow.executions.length === 0 ? (
@@ -100,6 +115,7 @@ const styles = StyleSheet.create({
   statusLabel: { color: colors.muted, fontSize: 13 },
   status: { color: colors.text, fontSize: 18, fontWeight: "700", marginTop: 5 },
   description: { color: colors.lilac, fontSize: 15, lineHeight: 22 },
+  error: { color: colors.danger, fontSize: 14, lineHeight: 20 },
   sectionTitle: {
     color: colors.white,
     fontSize: 20,
