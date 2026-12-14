@@ -38,7 +38,7 @@ def areas(request):
 @extend_schema(methods=["GET"], responses={200: AreaSerializer})
 @extend_schema(
     methods=["PUT", "PATCH"], request=AreaSerializer, responses={200: AreaSerializer}
-    )
+)
 @extend_schema(methods=["DELETE"], responses={204: None})
 @api_view(["GET", "PUT", "PATCH", "DELETE"])
 @permission_classes([IsAuthenticated])
