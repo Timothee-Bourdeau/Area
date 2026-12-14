@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
+import dj_database_url
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -117,15 +119,22 @@ CACHES = {
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DATABASES = {
-    "default": {
+    "default": dj_database_url.config(
+        default="postgresql://area:area_dev_password@localhost:5432/area",
+        conn_max_age=0,
+    )
+}
+
+
+if not os.getenv("DATABASE_URL"):
+    DATABASES["default"] = {
         "ENGINE": os.getenv("DATABASE_ENGINE", "django.db.backends.postgresql"),
         "NAME": os.getenv("DATABASE_NAME", "area"),
         "USER": os.getenv("DATABASE_USER", "area"),
-        "PASSWORD": os.getenv("DATABASE_PASSWORD", "area_dev_password"),
+        "PASSWORD": os.getenv("DATABASE_PASSWORD", ""),
         "HOST": os.getenv("DATABASE_HOST", "localhost"),
         "PORT": os.getenv("DATABASE_PORT", "5432"),
     }
-}
 
 
 # Password validation
