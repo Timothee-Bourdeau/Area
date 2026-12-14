@@ -6,6 +6,9 @@ services:
     expose:
       - 8000
     environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
+      DEBUG: ${DEBUG:-False}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
       DATABASE_ENGINE: django.db.backends.postgresql
       DATABASE_NAME: ${POSTGRES_DB:-area}
       DATABASE_USER: ${POSTGRES_USER:-area}
@@ -31,6 +34,9 @@ services:
     user: nobody
     command: celery -A config worker --loglevel=info
     environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
+      DEBUG: ${DEBUG:-False}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
       DATABASE_ENGINE: django.db.backends.postgresql
       DATABASE_NAME: ${POSTGRES_DB:-area}
       DATABASE_USER: ${POSTGRES_USER:-area}

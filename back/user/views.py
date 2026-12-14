@@ -1,24 +1,10 @@
-from django.contrib.auth import authenticate, get_user_model
-from django.contrib.auth.password_validation import validate_password
-from rest_framework import serializers
+from django.contrib.auth import authenticate
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
-# Create your views here.
-User = get_user_model()
-
-
-class RegisterSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True, validators=[validate_password])
-
-    class Meta:
-        model = User
-        fields = ("email", "password", "username")
-
-    def create(self, data):
-        return User.objects.create_user(**data)
+from user.serializer import RegisterSerializer
 
 
 @api_view(["POST"])
