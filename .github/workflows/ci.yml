@@ -31,6 +31,7 @@ jobs:
           --health-retries 10
 
     env:
+      DJANGO_SECRET_KEY: ci-only-secret-key
       DATABASE_ENGINE: django.db.backends.postgresql
       DATABASE_NAME: area
       DATABASE_USER: area
