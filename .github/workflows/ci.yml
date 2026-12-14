@@ -8,6 +8,26 @@ on:
   workflow_call:
 
 jobs:
+  web:
+    if: github.repository != 'EpitechPGE3-2026/G-YEP-500-PAR-5-1-area-26'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: front/AREA-WEB
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: front/AREA-WEB/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
   mobile:
     if: github.repository != 'EpitechPGE3-2026/G-YEP-500-PAR-5-1-area-26'
     runs-on: ubuntu-latest
