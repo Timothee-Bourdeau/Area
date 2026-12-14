@@ -50,7 +50,10 @@ def discord_reaction(node: AreaNode) -> str:
     request = Request(
         webhook_url,
         data=json.dumps({"content": message}).encode(),
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "AREA/1.0",
+        },
         method="POST",
     )
     try:
