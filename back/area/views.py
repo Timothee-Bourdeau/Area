@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.exceptions import ValidationError
@@ -12,6 +13,15 @@ from .models import Area
 from .triggers import handle_area
 
 
+@extend_schema(
+    methods=["GET"],
+    responses={200: AreaSerializer(many=True)},
+)
+@extend_schema(
+    methods=["POST"],
+    request=AreaSerializer,
+    responses={201: AreaSerializer},
+)
 @api_view(["GET", "POST"])
 @permission_classes([IsAuthenticated])
 def areas(request):
@@ -25,6 +35,11 @@ def areas(request):
     return Response(AreaSerializer(area).data, status=status.HTTP_201_CREATED)
 
 
+@extend_schema(methods=["GET"], responses={200: AreaSerializer})
+@extend_schema(
+    methods=["PUT", "PATCH"], request=AreaSerializer, responses={200: AreaSerializer}
+)
+@extend_schema(methods=["DELETE"], responses={204: None})
 @api_view(["GET", "PUT", "PATCH", "DELETE"])
 @permission_classes([IsAuthenticated])
 def area_detail(request, area_id):
@@ -44,6 +59,7 @@ def area_detail(request, area_id):
     return Response(AreaSerializer(serializer.instance).data)
 
 
+@extend_schema(request=AreaNodeSerializer, responses={201: AreaNodeSerializer})
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def create_node(request, area_id):
@@ -54,6 +70,13 @@ def create_node(request, area_id):
     return Response(AreaNodeSerializer(node).data, status=status.HTTP_201_CREATED)
 
 
+@extend_schema(methods=["GET"], responses={200: AreaNodeSerializer})
+@extend_schema(
+    methods=["PUT", "PATCH"],
+    request=AreaNodeSerializer,
+    responses={200: AreaNodeSerializer},
+)
+@extend_schema(methods=["DELETE"], responses={204: None})
 @api_view(["GET", "PUT", "PATCH", "DELETE"])
 @permission_classes([IsAuthenticated])
 def node_detail(request, area_id, node_id):
@@ -76,6 +99,13 @@ def node_detail(request, area_id, node_id):
     return Response(AreaNodeSerializer(serializer.instance).data)
 
 
+@extend_schema(
+    request=None,
+    responses={
+        200: {"type": "object", "properties": {"executed": {"type": "boolean"}}},
+        400: OpenApiResponse(description="Configuration de nœud invalide"),
+    },
+)
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def run_area(request, area_id):

@@ -1,0 +1,631 @@
+openapi: 3.0.3
+info:
+  title: Area API
+  version: 1.0.0
+  description: API REST de gestion des utilisateurs, des automatismes Area et de leurs
+    nœuds.
+paths:
+  /areas/:
+    get:
+      operationId: areas_list
+      tags:
+      - areas
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Area'
+          description: ''
+    post:
+      operationId: areas_create
+      tags:
+      - areas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AreaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AreaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AreaRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Area'
+          description: ''
+  /areas/{area_id}/:
+    get:
+      operationId: areas_retrieve
+      parameters:
+      - in: path
+        name: area_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - areas
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Area'
+          description: ''
+    put:
+      operationId: areas_update
+      parameters:
+      - in: path
+        name: area_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - areas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AreaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AreaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AreaRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Area'
+          description: ''
+    patch:
+      operationId: areas_partial_update
+      parameters:
+      - in: path
+        name: area_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - areas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAreaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAreaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAreaRequest'
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Area'
+          description: ''
+    delete:
+      operationId: areas_destroy
+      parameters:
+      - in: path
+        name: area_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - areas
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /areas/{area_id}/nodes/:
+    post:
+      operationId: areas_nodes_create
+      parameters:
+      - in: path
+        name: area_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - areas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AreaNodeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AreaNodeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AreaNodeRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AreaNode'
+          description: ''
+  /areas/{area_id}/nodes/{node_id}/:
+    get:
+      operationId: areas_nodes_retrieve
+      parameters:
+      - in: path
+        name: area_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: node_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - areas
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AreaNode'
+          description: ''
+    put:
+      operationId: areas_nodes_update
+      parameters:
+      - in: path
+        name: area_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: node_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - areas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AreaNodeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AreaNodeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AreaNodeRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AreaNode'
+          description: ''
+    patch:
+      operationId: areas_nodes_partial_update
+      parameters:
+      - in: path
+        name: area_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: node_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - areas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAreaNodeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAreaNodeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAreaNodeRequest'
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AreaNode'
+          description: ''
+    delete:
+      operationId: areas_nodes_destroy
+      parameters:
+      - in: path
+        name: area_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: node_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - areas
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /areas/{area_id}/run/:
+    post:
+      operationId: areas_run_create
+      parameters:
+      - in: path
+        name: area_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - areas
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  executed:
+                    type: boolean
+          description: ''
+        '400':
+          description: Configuration de nœud invalide
+  /auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+          description: ''
+        '401':
+          description: Identifiants invalides
+  /auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+  /auth/register/:
+    post:
+      operationId: auth_register_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - TokenAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Register'
+          description: ''
+components:
+  schemas:
+    Area:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        enabled:
+          type: boolean
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AreaNode'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - description
+      - id
+      - name
+      - nodes
+      - updated_at
+    AreaNode:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        type:
+          $ref: '#/components/schemas/TypeEnum'
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        config: {}
+        parent:
+          type: integer
+          nullable: true
+        parent_outcome:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/ParentOutcomeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+      required:
+      - id
+      - position
+      - type
+    AreaNodeRequest:
+      type: object
+      properties:
+        type:
+          $ref: '#/components/schemas/TypeEnum'
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        config: {}
+        parent:
+          type: integer
+          nullable: true
+        parent_outcome:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/ParentOutcomeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+      required:
+      - position
+      - type
+    AreaRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          minLength: 1
+        enabled:
+          type: boolean
+      required:
+      - description
+      - name
+    BlankEnum:
+      enum:
+      - ''
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - email
+      - password
+    Me:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          readOnly: true
+      required:
+      - email
+    NullEnum:
+      enum:
+      - null
+    ParentOutcomeEnum:
+      enum:
+      - 'true'
+      - 'false'
+      type: string
+      description: |-
+        * `true` - True
+        * `false` - False
+    PatchedAreaNodeRequest:
+      type: object
+      properties:
+        type:
+          $ref: '#/components/schemas/TypeEnum'
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        config: {}
+        parent:
+          type: integer
+          nullable: true
+        parent_outcome:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/ParentOutcomeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+    PatchedAreaRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          minLength: 1
+        enabled:
+          type: boolean
+    Register:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        username:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+      required:
+      - email
+      - username
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        username:
+          type: string
+          minLength: 1
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+      required:
+      - email
+      - password
+      - username
+    Token:
+      type: object
+      properties:
+        token:
+          type: string
+          readOnly: true
+      required:
+      - token
+    TypeEnum:
+      enum:
+      - trigger
+      - reaction
+      - condition
+      type: string
+      description: |-
+        * `trigger` - Trigger
+        * `reaction` - Reaction
+        * `condition` - Condition
+  securitySchemes:
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"
