@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "AREA Mobile",
+    "slug": "area-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.area.mobile"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "52aac9de-bc17-4093-8b07-b0373c2546e8"
+      }
+    }
+  }
+}
