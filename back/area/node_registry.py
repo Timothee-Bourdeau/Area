@@ -13,6 +13,7 @@ FieldType = Literal["string", "integer", "boolean", "string_list"]
 MANUAL_TRIGGER_KEY = "manual"
 COMPARE_CONDITION_KEY = "condition.compare"
 EMAIL_REACTION_KEY = "email.send"
+DISCORD_REACTION_KEY = "discord.webhook"
 
 
 @dataclass(frozen=True)
@@ -89,6 +90,25 @@ NODE_REGISTRY: dict[str, NodeDefinition] = {
                 name="message",
                 type="string",
                 description="Body of the email.",
+            ),
+        ),
+    ),
+    DISCORD_REACTION_KEY: NodeDefinition(
+        key=DISCORD_REACTION_KEY,
+        type="reaction",
+        name="Send a Discord message",
+        description="Posts a message using a Discord webhook.",
+        config_fields=(
+            ConfigField(
+                name="webhook_url",
+                type="string",
+                description="Discord webhook URL.",
+                sensitive=True,
+            ),
+            ConfigField(
+                name="message",
+                type="string",
+                description="Message to post.",
             ),
         ),
     ),
