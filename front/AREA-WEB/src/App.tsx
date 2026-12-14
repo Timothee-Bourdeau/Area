@@ -1,16 +1,27 @@
-import { useState } from 'react';
-import Node from './components/node';
+import { useCallback, useState } from 'react';
+import AreaBuilder from './components/AreaBuilder';
+import AuthPage from './components/AuthPage';
+
+const TOKEN_KEY = 'area.web.token';
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY));
 
-  return (
-    <main>
-      <Node symbol="+" onClick={() => setCount((value) => value + 1)} />
-      <Node symbol="-" onClick={() => setCount((value) => value - 1)} />
-      <p>{count}</p>
-    </main>
-  );
+  const authenticate = useCallback((authToken: string) => {
+    localStorage.setItem(TOKEN_KEY, authToken);
+    setToken(authToken);
+  }, []);
+
+  const logout = useCallback(() => {
+    localStorage.removeItem(TOKEN_KEY);
+    setToken(null);
+  }, []);
+
+  if (!token) {
+    return <AuthPage onAuthenticated={authenticate} />;
+  }
+
+  return <AreaBuilder token={token} onLogout={logout} />;
 }
 
 export default App;

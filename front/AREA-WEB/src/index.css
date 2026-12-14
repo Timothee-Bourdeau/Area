@@ -1,10 +1,29 @@
+:root {
+  font: 14px Inter, system-ui, sans-serif;
+  color: var(--midnight-violet);
+  background: #f7f7f5;
+  --midnight-violet: #1b1235;
+  --lilac-haze: #dcccf4;
+  --neon-yellow: #e8ff3b;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  font-family: system-ui, sans-serif;
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
 }

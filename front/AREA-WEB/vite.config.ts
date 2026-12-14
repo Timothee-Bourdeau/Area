@@ -8,4 +8,10 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  server: {
+    proxy: {
+      '/auth': 'http://localhost:8081',
+      '/areas': 'http://localhost:8081',
+    },
+  },
 })
