@@ -17,10 +17,10 @@ Dans Neon, récupérer deux URLs :
 
 Ne jamais committer ces URLs : elles contiennent un mot de passe.
 
-La configuration Django actuelle utilise encore les variables séparées
-`DATABASE_HOST`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` et
-`DATABASE_PORT`. Les renseigner dans Render avec les composants de l'URL Neon
-jusqu'à l'adaptation de `settings.py`.
+L'adaptateur `back/render_start.py` décompose automatiquement `DATABASE_URL`
+pour alimenter les variables séparées attendues par la configuration Django
+actuelle. Il n'est donc pas nécessaire de saisir six variables PostgreSQL
+séparées dans Render.
 
 ## Configuration Render
 
