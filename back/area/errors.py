@@ -1,0 +1,2 @@
+class NodeConfigurationError(ValueError):
+    pass

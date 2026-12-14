@@ -1,13 +1,15 @@
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.exceptions import ValidationError
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from area.serializer import AreaNodeSerializer, AreaSerializer
 
+from .errors import NodeConfigurationError
 from .models import Area
-from .services import execute_area
+from .triggers import handle_area
 
 
 @api_view(["GET", "POST"])
@@ -75,12 +77,11 @@ def node_detail(request, area_id, node_id):
 
 
 @api_view(["POST"])
-@permission_classes([AllowAny])
-def github_pull_request_webhook(request, area_id):
-    area = get_object_or_404(Area, id=area_id)
-    github_event = request.headers.get("X-GitHub-Event")
-    action = request.data.get("action")
-
-    event = f"github.{github_event}.{action}" if github_event and action else ""
-    executed = execute_area(area, event, request.data)
-    return Response({"event": event, "executed": executed})
+@permission_classes([IsAuthenticated])
+def run_area(request, area_id):
+    area = get_object_or_404(Area, id=area_id, user=request.user)
+    try:
+        executed = handle_area(area, request.data)
+    except NodeConfigurationError as error:
+        raise ValidationError({"detail": str(error)}) from error
+    return Response({"executed": executed})

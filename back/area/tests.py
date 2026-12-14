@@ -1,103 +1,117 @@
-from unittest.mock import patch
-
 from django.contrib.auth import get_user_model
 from django.core import mail
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
 from .models import Area, AreaNode
 
 
-class PullRequestWorkflowTests(TestCase):
+@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+class ManualWorkflowTests(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user(
             email="owner@example.com",
             username="owner",
-            password="StrongMvpPass!12",
+            password="test-password",
         )
         self.area = Area.objects.create(
-            name="Merged pull request notifications",
-            description="Notify Discord and email when a pull request is merged",
+            name="Manual notification",
+            description="Send an email when the input is approved",
             user=self.user,
         )
-
         trigger = AreaNode.objects.create(
             area=self.area,
             type=AreaNode.Type.TRIGGER,
             position=0,
-            config={"event": "github.pull_request.closed"},
+            config={"key": "manual"},
         )
         condition = AreaNode.objects.create(
             area=self.area,
             parent=trigger,
             type=AreaNode.Type.CONDITION,
             position=1,
-            parent_outcome=AreaNode.Outcome.TRUE,
             config={
-                "field": "pull_request.merged",
+                "key": "condition.compare",
+                "field": "status",
                 "operator": "equals",
-                "value": True,
+                "value": "approved",
             },
         )
-        AreaNode.objects.create(
+        reaction = AreaNode.objects.create(
             area=self.area,
             parent=condition,
             type=AreaNode.Type.REACTION,
             position=2,
+            parent_outcome=AreaNode.Outcome.TRUE,
             config={
-                "service": "discord",
-                "webhook_url": "https://discord.example/webhook",
-            },
-        )
-        AreaNode.objects.create(
-            area=self.area,
-            parent=condition,
-            type=AreaNode.Type.REACTION,
-            position=3,
-            config={
-                "service": "email",
+                "key": "email.send",
                 "recipients": ["team@example.com"],
+                "subject": "Approval",
+                "message": "The request was approved.",
             },
         )
-
-    @patch("urllib.request.urlopen")
-    def test_merged_pull_request_runs_discord_and_email(self, mock_urlopen):
-        response = APIClient().post(
-            f"/webhooks/github/pull-request/{self.area.id}/",
-            {
-                "action": "closed",
-                "pull_request": {
-                    "title": "Add pull request workflow",
-                    "html_url": "https://github.example/pull/42",
-                    "merged": True,
+        for position in range(3, 6):
+            reaction = AreaNode.objects.create(
+                area=self.area,
+                parent=reaction,
+                type=AreaNode.Type.REACTION,
+                position=position,
+                config={
+                    "key": "email.send",
+                    "recipients": ["team@example.com"],
+                    "subject": "Approval",
+                    "message": "The request was approved.",
                 },
-            },
+            )
+        self.client = APIClient()
+        self.client.force_authenticate(self.user)
+
+    def test_manual_run_sends_email_when_condition_matches(self):
+        response = self.client.post(
+            f"/areas/{self.area.id}/run/",
+            {"status": "approved"},
             format="json",
-            HTTP_X_GITHUB_EVENT="pull_request",
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.data["executed"], ["discord", "email"])
-        mock_urlopen.assert_called_once()
-        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(response.data["executed"], ["email"] * 4)
+        self.assertEqual(len(mail.outbox), 4)
+        self.assertEqual(mail.outbox[0].subject, "Approval")
+        self.assertEqual(mail.outbox[0].body, "The request was approved.")
 
-    @patch("urllib.request.urlopen")
-    def test_closed_without_merge_runs_no_reaction(self, mock_urlopen):
-        response = APIClient().post(
-            f"/webhooks/github/pull-request/{self.area.id}/",
-            {
-                "action": "closed",
-                "pull_request": {
-                    "title": "Abandoned pull request",
-                    "html_url": "https://github.example/pull/43",
-                    "merged": False,
-                },
-            },
+    def test_manual_run_skips_email_when_condition_does_not_match(self):
+        response = self.client.post(
+            f"/areas/{self.area.id}/run/",
+            {"status": "rejected"},
             format="json",
-            HTTP_X_GITHUB_EVENT="pull_request",
         )
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["executed"], [])
-        mock_urlopen.assert_not_called()
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_manual_run_requires_authentication(self):
+        response = APIClient().post(
+            f"/areas/{self.area.id}/run/",
+            {"status": "approved"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_manual_run_returns_error_when_trigger_is_missing(self):
+        self.area.nodes.all().delete()
+
+        response = self.client.post(
+            f"/areas/{self.area.id}/run/",
+            {"status": "approved"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(
+            response.data["detail"],
+            f"Area {self.area.name} does not have any trigger",
+        )
         self.assertEqual(len(mail.outbox), 0)
