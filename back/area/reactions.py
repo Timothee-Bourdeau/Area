@@ -45,7 +45,9 @@ def discord_reaction(node: AreaNode) -> str:
         or not message.strip()
         or len(message) > 2000
     ):
-        raise NodeConfigurationError("Discord reaction requires a valid webhook URL and message")
+        raise NodeConfigurationError(
+            "Discord reaction requires a valid webhook URL and message"
+        )
 
     request = Request(
         webhook_url,
