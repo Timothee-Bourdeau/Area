@@ -28,7 +28,10 @@ def register(request):
 
 @extend_schema(
     request=LoginSerializer,
-    responses={200: TokenSerializer, 401: OpenApiResponse(description="Identifiants invalides")},
+    responses={
+        200: TokenSerializer,
+        401: OpenApiResponse(description="Identifiants invalides"),
+    },
 )
 @api_view(["POST"])
 @permission_classes([AllowAny])

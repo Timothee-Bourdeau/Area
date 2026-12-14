@@ -36,7 +36,9 @@ def areas(request):
 
 
 @extend_schema(methods=["GET"], responses={200: AreaSerializer})
-@extend_schema(methods=["PUT", "PATCH"], request=AreaSerializer, responses={200: AreaSerializer})
+@extend_schema(
+    methods=["PUT", "PATCH"], request=AreaSerializer, responses={200: AreaSerializer}
+    )
 @extend_schema(methods=["DELETE"], responses={204: None})
 @api_view(["GET", "PUT", "PATCH", "DELETE"])
 @permission_classes([IsAuthenticated])
@@ -69,7 +71,11 @@ def create_node(request, area_id):
 
 
 @extend_schema(methods=["GET"], responses={200: AreaNodeSerializer})
-@extend_schema(methods=["PUT", "PATCH"], request=AreaNodeSerializer, responses={200: AreaNodeSerializer})
+@extend_schema(
+    methods=["PUT", "PATCH"],
+    request=AreaNodeSerializer,
+    responses={200: AreaNodeSerializer},
+)
 @extend_schema(methods=["DELETE"], responses={204: None})
 @api_view(["GET", "PUT", "PATCH", "DELETE"])
 @permission_classes([IsAuthenticated])
@@ -95,7 +101,10 @@ def node_detail(request, area_id, node_id):
 
 @extend_schema(
     request=None,
-    responses={200: {"type": "object", "properties": {"executed": {"type": "boolean"}}}, 400: OpenApiResponse(description="Configuration de nœud invalide")},
+    responses={
+        200: {"type": "object", "properties": {"executed": {"type": "boolean"}}},
+        400: OpenApiResponse(description="Configuration de nœud invalide"),
+    },
 )
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
