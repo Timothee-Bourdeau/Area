@@ -44,7 +44,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework.authtoken",
     "drf_spectacular",
-    'corsheaders',
+    "corsheaders",
     "user",
     "area",
 ]
@@ -182,7 +182,4 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
-CORS_ALLOWED_ORIGINS = [
-    'http://localhost:8081',
-    'https://timothee-bourdeau.github.io'
-]
+CORS_ALLOWED_ORIGINS = ["http://localhost:8081", "https://timothee-bourdeau.github.io"]
